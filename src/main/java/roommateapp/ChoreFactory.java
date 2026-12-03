@@ -18,5 +18,6 @@ public class ChoreFactory {
             return new OneTimeChore(cleanName);
         } else {
             throw new IllegalArgumentException("Unknown chore type: " + type);
+        }
     }
 }
