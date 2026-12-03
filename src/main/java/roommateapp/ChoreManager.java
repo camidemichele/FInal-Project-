@@ -3,14 +3,12 @@ package roommateapp;
 import java.util.ArrayList;
 import java.util.List;
 
-//this is the "receiver" the commands talk to and it's also the one that publishes notifications
+//this is the receiver,the commands talk to and it's also the one that publishes notifications
 public class ChoreManager {
 
     private final List<Chore> chores = new ArrayList<>(); // all the chores in the house
     private final List<Roommate> roommates; // the roommates (same list as RoommateManager has)
     private final NotificationCenter notifications; // used to announce
-
-    private int nextRoommateIndex = 0; // remembers who is next when we rotate chores
 
     public ChoreManager(List<Roommate> roommates,
                         NotificationCenter notifications) { // constructor gets the roommates and the notification center
@@ -84,13 +82,15 @@ public class ChoreManager {
 
         for (Chore chore : chores) { // rotate the rest and start a fresh week
             if (chore.isRotatable()) { // one-time chores stay with the same person
-                String nextName =
-                        roommates.get(nextRoommateIndex).getName(); // name of the next roommate in line
+                int currentIndex = 0; // position of the roommate who has the chore now
+                for (int i = 0; i < roommates.size(); i++) {
+                    if (roommates.get(i).getName().equals(chore.getAssignedRoommate())) {
+                        currentIndex = i;
+                    }
+                }
 
-                chore.setAssignedRoommate(nextName);
-
-                nextRoommateIndex =
-                        (nextRoommateIndex + 1) % roommates.size(); // % makes it loop back to the first roommate
+                int nextIndex = (currentIndex + 1) % roommates.size(); // next person, % loops back to the first roommate
+                chore.setAssignedRoommate(roommates.get(nextIndex).getName());
             }
 
             chore.setCompleted(false); // new week so everything is not done again
