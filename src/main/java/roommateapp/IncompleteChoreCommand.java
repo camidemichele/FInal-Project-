@@ -1,6 +1,6 @@
 package roommateapp;
 
-// COMMAND PATTERN: the "undo completed" action (mark chore as incomplete)
+// the "undo completed" action is marked chore as incomplete
 public class IncompleteChoreCommand implements Command {
 
     private final Chore chore; // chore to unmark

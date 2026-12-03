@@ -11,8 +11,7 @@ import javafx.stage.Stage;
 import java.util.ArrayList;
 import java.util.List;
 
-// the start of the app: welcome screen -> how many roommates -> names -> dashboard
-// it also builds all the objects and connects them together
+// welcome screen, then how many roommates, then names, then dashboard it also builds all the objects and connects them together
 public class MainApp extends Application {
 
     private Stage stage; // the window
@@ -28,7 +27,7 @@ public class MainApp extends Application {
         title.setStyle("-fx-font-size: 25px; -fx-font-weight: bold;"); // makes the text big and bold
 
         Button startButton = new Button("Let's start!");
-        startButton.setOnAction(e -> showRoommateCountScreen()); // click -> go to next screen
+        startButton.setOnAction(e -> showRoommateCountScreen()); // click go to next screen
 
         VBox layout = new VBox(25, title, startButton); // VBox stacks things vertically, 25 = space between them
         layout.setAlignment(Pos.CENTER);
@@ -59,7 +58,7 @@ public class MainApp extends Application {
 
         continueButton.setOnAction(e -> {
             RadioButton selected = (RadioButton) group.getSelectedToggle();
-            int count = Integer.parseInt(selected.getText().substring(0, 1)); // takes the first character ("2", "3" or "4") and turns it into a number
+            int count = Integer.parseInt(selected.getText().substring(0, 1)); // takes the first character and turns it into a number
             showNameEntryScreen(count);
         });
 

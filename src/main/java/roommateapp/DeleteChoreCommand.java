@@ -1,6 +1,6 @@
 package roommateapp;
 
-// COMMAND PATTERN: the "delete a chore" action packed into an object
+// the delete a chore action packed into an object
 public class DeleteChoreCommand implements Command {
 
     private final Chore chore; // chore to delete

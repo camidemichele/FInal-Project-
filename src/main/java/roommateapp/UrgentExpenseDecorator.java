@@ -1,6 +1,6 @@
 package roommateapp;
 
-// DECORATOR PATTERN: adds the "urgent" label
+// adds the urgent label
 public class UrgentExpenseDecorator extends ExpenseDecorator {
 
     public UrgentExpenseDecorator(Expense expense) { // constructor

@@ -3,13 +3,12 @@ package roommateapp;
 import java.util.ArrayList;
 import java.util.List;
 
-// the brain of the chores: this is the "receiver" the commands talk to
-// and it's also the one that publishes notifications (Observer pattern)
+//this is the "receiver" the commands talk to and it's also the one that publishes notifications
 public class ChoreManager {
 
     private final List<Chore> chores = new ArrayList<>(); // all the chores in the house
     private final List<Roommate> roommates; // the roommates (same list as RoommateManager has)
-    private final NotificationCenter notifications; // used to announce stuff
+    private final NotificationCenter notifications; // used to announce
 
     private int nextRoommateIndex = 0; // remembers who is next when we rotate chores
 
@@ -57,7 +56,7 @@ public class ChoreManager {
             return; // nothing to rate or rotate so just leave
         }
 
-        for (Roommate roommate : roommates) { // STEP 1: rate each roommate
+        for (Roommate roommate : roommates) { //rate each roommate
             int assigned = 0; // how many chores they had this week
             int done = 0; // how many they finished
 
@@ -81,9 +80,9 @@ public class ChoreManager {
             }
         }
 
-        chores.removeIf(chore -> !chore.isRotatable() && chore.isCompleted()); // STEP 2: finished one-time chores are gone for good
+        chores.removeIf(chore -> !chore.isRotatable() && chore.isCompleted()); //finished one-time chores are gone for good
 
-        for (Chore chore : chores) { // STEP 3: rotate the rest and start a fresh week
+        for (Chore chore : chores) { // rotate the rest and start a fresh week
             if (chore.isRotatable()) { // one-time chores stay with the same person
                 String nextName =
                         roommates.get(nextRoommateIndex).getName(); // name of the next roommate in line

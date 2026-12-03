@@ -1,10 +1,10 @@
 package roommateapp;
 
-// DECORATOR PATTERN: the plain expense, the one that gets wrapped by decorators
+// decorator pattern, here is the plain expense, the one that gets wrapped by decorators
 public class BasicExpense implements Expense {
 
-    private final String description; // e.g. "Wifi"
-    private final double amount; // e.g. 60.0
+    private final String description;
+    private final double amount;
 
     public BasicExpense(String description, double amount) { // constructor
         this.description = description;

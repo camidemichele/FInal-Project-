@@ -1,6 +1,6 @@
 package roommateapp;
 
-// COMMAND PATTERN: the "mark chore as completed" action
+//the "mark chore as completed" action
 public class CompleteChoreCommand implements Command {
 
     private final Chore chore; // chore to complete

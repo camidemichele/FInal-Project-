@@ -1,6 +1,6 @@
 package roommateapp;
 
-// FACTORY PATTERN: this is the abstract "product", every chore type extends it
+// factory ,this is the abstract "product", every chore type extends it
 public abstract class Chore {
 
     private final String name; // chore name, never changes

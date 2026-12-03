@@ -1,6 +1,6 @@
 package roommateapp;
 
-// DECORATOR PATTERN: base decorator, it IS an Expense and it HAS an Expense inside
+// base decorator, it is an Expense and it has an Expense inside
 public abstract class ExpenseDecorator implements Expense {
 
     protected final Expense expense; // the expense being wrapped

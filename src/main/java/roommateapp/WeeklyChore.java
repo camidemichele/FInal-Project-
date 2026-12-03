@@ -1,6 +1,6 @@
 package roommateapp;
 
-// FACTORY PATTERN: concrete product #2
+// factory pattern concrete product
 public class WeeklyChore extends Chore {
 
     public WeeklyChore(String name) {

@@ -8,8 +8,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
-// the main screen. it's the "invoker" of the commands: buttons create commands and run them
-// it also listens to notifications (Observer) and uses decorators for expenses
+// the main screen. it's the "invoker" of the commands: buttons create commands and run them, it also listens to notifications and uses decorators for expenses
 public class DashboardScreen {
 
     private final Stage stage; // the window
@@ -36,7 +35,7 @@ public class DashboardScreen {
     }
 
     public void show() {
-        notifications.addObserver(message -> notificationDisplay.add(message)); // lambda Observer: every notification also gets added to the screen list
+        notifications.addObserver(message -> notificationDisplay.add(message)); // Observer, every notification also gets added to the screen list
 
         Label title = new Label("Roommate Dashboard");
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");

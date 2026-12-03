@@ -3,7 +3,7 @@ package roommateapp;
 import java.util.ArrayList;
 import java.util.List;
 
-// OBSERVER PATTERN: this is the "subject", the one that shouts messages to everybody listening
+// observer, this is the "subject", the one that shouts messages to everybody listening
 public class NotificationCenter {
 
     private final List<Observer> observers = new ArrayList<>(); // everybody who signed up to hear stuff

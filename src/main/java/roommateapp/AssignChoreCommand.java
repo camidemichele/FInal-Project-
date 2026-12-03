@@ -1,6 +1,6 @@
 package roommateapp;
 
-// here is the command pattern the "assign a chore" action packed into an object
+// here is the command pattern the assign a chore action packed into an object
 public class AssignChoreCommand implements Command {
 
     private final ChoreManager choreManager; // the one who really does the work (the receiver)

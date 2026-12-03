@@ -1,6 +1,6 @@
 package roommateapp;
 
-// DECORATOR PATTERN: adds the "split between roommates" feature
+// adds the split between roommates feature
 public class SplitExpenseDecorator extends ExpenseDecorator {
 
     private final int roommateCount; // how many people are splitting it

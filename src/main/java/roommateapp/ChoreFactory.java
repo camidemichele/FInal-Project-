@@ -1,6 +1,6 @@
 package roommateapp;
 
-// FACTORY PATTERN: builds the right type of chore so nobody else has to use "new DailyChore" etc
+// factory pattern, builds the right type of chore so nobody else has to use new DailyChore
 public class ChoreFactory {
 
     public static Chore createChore(String name, String type) { // static so we can call it without making a factory object
@@ -10,14 +10,13 @@ public class ChoreFactory {
 
         String cleanName = name.trim(); // remove extra spaces
 
-        if (type.equals("Daily")) { // look at the type text and build the matching chore
+        if (type.equals("Daily")) { // looks at the type text and build the matching chore
             return new DailyChore(cleanName);
         } else if (type.equals("Weekly")) {
             return new WeeklyChore(cleanName);
         } else if (type.equals("One-time")) {
             return new OneTimeChore(cleanName);
         } else {
-            throw new IllegalArgumentException("Unknown chore type: " + type); // should never happen
-        }
+            throw new IllegalArgumentException("Unknown chore type: " + type);
     }
 }
